@@ -1,0 +1,26 @@
+# kaspa-pulse — Argo Application. Points at the kaspa-pulse repo's deploy/
+# directory. The build-and-push workflow in that repo publishes the arm64 image
+# (ghcr.io/danieliyahu1/kaspa-pulse) on every push to main, pins its sha@digest
+# in deploy/deployment.yaml, and this Application reconciles the cluster to it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kaspa-pulse
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/danieliyahu1/kaspa-pulse.git
+    targetRevision: HEAD
+    path: deploy
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kaspa-pulse
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

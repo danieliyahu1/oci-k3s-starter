@@ -42,6 +42,15 @@ locals {
       hostname      = null
       zone_id       = null
     }
+    # Public Kaspa node globe. Argo CD deploys the app from its own repo
+    # (kubernetes/applications/kaspa-pulse.yaml); this is only the tunnel route.
+    kaspa-pulse = {
+      service       = "http://kaspa-pulse.kaspa-pulse.svc.cluster.local:8080"
+      no_tls_verify = false
+      access        = false
+      hostname      = null
+      zone_id       = null
+    }
     kasodds = {
       service       = "http://kasodds.kasodds.svc.cluster.local:3000"
       no_tls_verify = false
